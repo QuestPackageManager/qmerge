@@ -3,7 +3,7 @@
 
 cargo ndk -t arm64-v8a build --release
 
-adb push ../target/aarch64-linux-android/release/libmerge_applier.so /sdcard/Android/data/com.beatgames.beatsaber/files/mods/libmerge_applier.so
+adb push ../target/aarch64-linux-android/release/libmerge_applier.so /sdcard/ModData/com.beatgames.beatsaber/Modloader/early_mods/libmerge_applier.so
 
 # Run lldb-server in the background
 # adb shell "cat /data/local/tmp/lldb-server | run-as com.beatgames.beatsaber sh -c 'cat > /data/data/com.beatgames.beatsaber/lldb/bin/lldb-server && chmod 700 /data/data/com.beatgames.beatsaber/lldb/bin/lldb-server'"

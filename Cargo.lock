@@ -648,34 +648,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
-name = "jni-sys"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41a652e1f9b6e0275df1f15b32661cf0d4b78d4d87ddec5e0c3c20f097433258"
-dependencies = [
- "jni-sys 0.4.1",
-]
-
-[[package]]
-name = "jni-sys"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2"
-dependencies = [
- "jni-sys-macros",
-]
-
-[[package]]
-name = "jni-sys-macros"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264"
-dependencies = [
- "quote 1.0.47",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "jobserver"
 version = "0.1.36"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -748,15 +720,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "matchers"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1525a2a28c7f4fa0fc98bb91ae755d1e2d1505079e05539e35bc876b5d65ae9"
-dependencies = [
- "regex-automata",
-]
-
-[[package]]
 name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -767,14 +730,11 @@ name = "merge_applier"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "cfg-if",
  "merge_csharp",
  "merge_loader",
+ "merge_log",
  "merge_xref",
- "paranoid-android",
  "tracing",
- "tracing-error",
- "tracing-subscriber",
 ]
 
 [[package]]
@@ -785,8 +745,8 @@ dependencies = [
  "merge_hook",
  "merge_il2cpp",
  "merge_loader",
+ "merge_log",
  "merge_xref",
- "ndk-sys 0.3.0",
  "tracing",
 ]
 
@@ -846,6 +806,18 @@ dependencies = [
  "merge_xref",
  "topological-sort",
  "tracing",
+]
+
+[[package]]
+name = "merge_log"
+version = "0.1.0"
+dependencies = [
+ "bindgen 0.72.1",
+ "paper2_ffi",
+ "paper2_tracing",
+ "quest_build_helper",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -918,24 +890,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ndk-sys"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e5a6ae77c8ee183dcbbba6150e2e6b9f3f4196a7666c02a715a95692ec1fa97"
-dependencies = [
- "jni-sys 0.3.1",
-]
-
-[[package]]
-name = "ndk-sys"
-version = "0.5.0+25.2.9519653"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8c196769dd60fd4f363e11d948139556a344e79d451aeb2fa2fd040738ef7691"
-dependencies = [
- "jni-sys 0.3.1",
-]
-
-[[package]]
 name = "nom"
 version = "7.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1002,16 +956,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "87951d615e539b79093477ecd12fd25e8870d41a7f842dfb76bbda747f971117"
 
 [[package]]
-name = "paranoid-android"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "101795d63d371b43e38d6e7254677657be82f17022f7f7893c268f33ac0caadc"
+name = "paper2_ffi"
+version = "0.1.0"
+source = "git+https://github.com/Fernthedev/paperlog?tag=v4.8.1#a6bb6cb761372bfee0520b8c412373cc994b01b8"
 dependencies = [
- "lazy_static",
- "ndk-sys 0.5.0+25.2.9519653",
- "sharded-slab",
- "smallvec",
- "tracing-core",
+ "bindgen 0.72.1",
+]
+
+[[package]]
+name = "paper2_tracing"
+version = "0.1.0"
+source = "git+https://github.com/Fernthedev/paperlog?tag=v4.8.1#a6bb6cb761372bfee0520b8c412373cc994b01b8"
+dependencies = [
+ "paper2_ffi",
+ "tracing",
  "tracing-subscriber",
 ]
 
@@ -1101,6 +1059,15 @@ dependencies = [
  "serde_json",
  "tracing-subscriber",
  "zip",
+]
+
+[[package]]
+name = "quest_build_helper"
+version = "0.1.0"
+source = "git+https://github.com/QuestPackageManager/quest-hook-rs?rev=73274c39#73274c39a7a4ef1da19b93d45bdb324d906a0044"
+dependencies = [
+ "cc",
+ "serde_json",
 ]
 
 [[package]]
@@ -1492,14 +1459,10 @@ version = "0.3.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
 dependencies = [
- "matchers",
  "nu-ansi-term",
- "once_cell",
- "regex-automata",
  "sharded-slab",
  "smallvec",
  "thread_local",
- "tracing",
  "tracing-core",
  "tracing-log",
 ]
