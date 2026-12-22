@@ -1,0 +1,10 @@
+[package]
+name = "qmerge-metadata"
+description = "Reads il2cpp's metadata v39, and adds types to it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dev-dependencies]
+libc = "0.2"
