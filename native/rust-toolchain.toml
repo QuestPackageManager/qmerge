@@ -1,0 +1,6 @@
+[toolchain]
+# libil2cpp needs a nightly, for `allocator_api`. The rest builds with the
+# stable version of the parent directory.
+channel = "nightly-2026-12-21"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

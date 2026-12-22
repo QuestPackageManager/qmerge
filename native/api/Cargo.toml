@@ -1,0 +1,15 @@
+[package]
+name = "qmerge-rs"
+description = "Declare C# types in Rust, for mods of Unity games on Android"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+libil2cpp = { git = "https://github.com/QuestPackageManager/quest-hook-rs", default-features = false, features = [
+    "il2cpp_v39",
+] }
+libloading = "0.9"
+qmerge-macros = { path = "../macros" }

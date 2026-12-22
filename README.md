@@ -3,7 +3,7 @@
 Unity IL2CPP modding framework
 
 **The C# project is in maintenance**: it stays at Unity 2019.4, and new work happens in
-[native/](native/README.md), for Unity 6 (metadata v39). What follows is about the C# project.
+[native/](native/README.md), for Unity 6 (metadata v39): custom C# types declared in Rust. What follows is about the C# project.
 
 ## Features
 

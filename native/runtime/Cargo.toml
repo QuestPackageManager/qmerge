@@ -1,0 +1,20 @@
+[package]
+name = "qmerge-runtime"
+description = "Adds the types of mods to il2cpp's metadata before il2cpp reads it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "qmerge"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+libc = "0.2"
+merge_data = { path = "../../data" }
+merge_log = { path = "../../log" }
+qmerge-metadata = { path = "../metadata" }
+serde_json = "1"
+tracing = "0.1"

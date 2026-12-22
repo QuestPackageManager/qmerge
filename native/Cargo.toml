@@ -1,9 +1,11 @@
-# il2cpp metadata v39.
+# The Rust side of qmerge: custom types for il2cpp metadata v39.
 # A workspace of its own, so that the C# pipeline in the parent directory
-# (in maintenance, Unity 2019.4) keeps its lockfile.
+# (in maintenance, Unity 2019.4) keeps its lockfile and toolchain.
 [workspace]
 resolver = "3"
-members = ["metadata"]
+members = ["api", "examples/test_mod", "gen", "macros", "metadata", "runtime"]
+# The others need libil2cpp, whose build script runs clang and qpm2
+default-members = ["gen", "macros", "metadata", "runtime"]
 
 [workspace.package]
 version = "0.1.0"
@@ -11,3 +13,6 @@ edition = "2024"
 rust-version = "1.100"
 license = "MIT"
 repository = "https://github.com/StackDoubleFlow/qmerge"
+
+[profile.release]
+strip = "debuginfo"
