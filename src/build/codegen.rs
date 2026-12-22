@@ -1,7 +1,7 @@
 use super::clang::CompileCommand;
 use super::data::ModDataBuilder;
 use super::function_usages::ModFunctionUsages;
-use color_eyre::eyre::{bail, ContextCompat, Result};
+use color_eyre::eyre::{ContextCompat, Result, bail};
 use std::fmt::Write;
 use std::fs;
 use std::path::Path;

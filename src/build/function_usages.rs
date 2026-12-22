@@ -1,8 +1,8 @@
+use super::StructDef;
 use super::clang::CompileCommand;
 use super::data::ModDataBuilder;
-use super::StructDef;
-use crate::build::{add_cpp_ty, FnDecl};
-use color_eyre::eyre::{bail, ContextCompat, Result};
+use crate::build::{FnDecl, add_cpp_ty};
+use color_eyre::eyre::{ContextCompat, Result, bail};
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 use std::fs;

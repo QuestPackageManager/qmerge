@@ -4,8 +4,8 @@ use quote::quote;
 use syn::parse::{Parse, ParseStream};
 use syn::punctuated::Punctuated;
 use syn::{
-    parenthesized, parse_macro_input, token, Error, FnArg, Ident, LitStr, PatType, ReturnType,
-    Token, Type,
+    Error, FnArg, Ident, LitStr, PatType, ReturnType, Token, Type, parenthesized,
+    parse_macro_input, token,
 };
 
 struct Sig {
@@ -111,7 +111,7 @@ impl CodegenProxy {
         let proxy_sig = self.proxy_sig()?;
         let proxy_body = self.proxy_body()?;
         Ok(quote! {
-            #[no_mangle]
+            #[unsafe(no_mangle)]
             #proxy_sig {
                 #proxy_body
             }

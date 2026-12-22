@@ -1,5 +1,5 @@
 use crate::utils::platform_executable;
-use color_eyre::eyre::{anyhow, Result, WrapErr};
+use color_eyre::eyre::{Result, WrapErr, anyhow};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 

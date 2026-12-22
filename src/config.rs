@@ -94,7 +94,9 @@ impl Config {
                 .with_context(|| format!("error reading file at {}", config_path.display()))?
         } else {
             println!("Welcome to QMerge!");
-            println!("Since this is your first time starting this tool, you may be asked questions to complete your configuration.");
+            println!(
+                "Since this is your first time starting this tool, you may be asked questions to complete your configuration."
+            );
             String::new()
         };
 
@@ -185,11 +187,17 @@ impl Config {
                 println!("NDK installation has not yet been configured.");
                 println!("It is recommended to use NDK r22b for QMerge development.");
                 #[cfg(target_os = "linux")]
-                println!("You may download it from here: https://dl.google.com/android/repository/android-ndk-r22b-linux-x86_64.zip");
+                println!(
+                    "You may download it from here: https://dl.google.com/android/repository/android-ndk-r22b-linux-x86_64.zip"
+                );
                 #[cfg(target_os = "macos")]
-                println!("You may download it from here: https://dl.google.com/android/repository/android-ndk-r22b-darwin-x86_64.zip");
+                println!(
+                    "You may download it from here: https://dl.google.com/android/repository/android-ndk-r22b-darwin-x86_64.zip"
+                );
                 #[cfg(target_os = "windows")]
-                println!("You may download it from here: https://dl.google.com/android/repository/android-ndk-r22b-windows-x86_64.zip");
+                println!(
+                    "You may download it from here: https://dl.google.com/android/repository/android-ndk-r22b-windows-x86_64.zip"
+                );
 
                 let path = ask_and_verify(
                     "Please enter your NDK installation directory",
@@ -209,13 +217,21 @@ impl Config {
             Some(path) => path.clone(),
             None => {
                 println!("ADB executable has not yet been configured.");
-                println!("You may find this in a SideQuest installation or in the official Android SDK Platform-Tools");
+                println!(
+                    "You may find this in a SideQuest installation or in the official Android SDK Platform-Tools"
+                );
                 #[cfg(target_os = "linux")]
-                println!("You may download SDK Platform-Tools here: https://dl.google.com/android/repository/platform-tools-latest-linux.zip");
+                println!(
+                    "You may download SDK Platform-Tools here: https://dl.google.com/android/repository/platform-tools-latest-linux.zip"
+                );
                 #[cfg(target_os = "macos")]
-                println!("You may download SDK Platform-Tools here: https://dl.google.com/android/repository/platform-tools-latest-darwin.zip");
+                println!(
+                    "You may download SDK Platform-Tools here: https://dl.google.com/android/repository/platform-tools-latest-darwin.zip"
+                );
                 #[cfg(target_os = "windows")]
-                println!("You may download SDK Platform-Tools here: https://dl.google.com/android/repository/platform-tools-latest-windows.zip");
+                println!(
+                    "You may download SDK Platform-Tools here: https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+                );
 
                 let path = ask_and_verify(
                     "Please enter your ADB executable path",

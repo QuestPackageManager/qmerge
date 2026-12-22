@@ -1,7 +1,3 @@
-#![feature(once_cell, backtrace)]
-#![feature(naked_functions)]
-#![feature(asm_sym)]
-
 mod asm;
 mod codegen_api;
 mod data_dirs;
@@ -16,7 +12,7 @@ use anyhow::Result;
 use loader::MOD_INIT_FNS;
 use tracing::info;
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn setup() {
     setup::setup(env!("CARGO_PKG_NAME"));
     info!("merge applier is setting up");
@@ -32,7 +28,7 @@ fn call_plugin_loads() -> Result<()> {
     Ok(())
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn load() {
     call_plugin_loads().unwrap();
 }

@@ -1,7 +1,8 @@
 [package]
 name = "merge_applier"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.100"
 
 [lib]
 crate-type = ["cdylib"]
@@ -11,7 +12,7 @@ crate-type = ["cdylib"]
 [dependencies]
 merge_data = { path = "../data" }
 il2cpp_types = { path = "./il2cpp_types" }
-inline_hook = { git = "https://github.com/StackDoubleFlow/quest-hook-rs.git" }
+inline_hook = { git = "https://github.com/StackDoubleFlow/quest-hook-rs.git", rev = "1b7e5b3e0157a0e99e6079e081a817714978eb50" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 bad64 = "0.6"

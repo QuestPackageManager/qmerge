@@ -119,7 +119,11 @@ pub fn transform(
     }
     writeln!(new_src, "}};")?;
 
-    writeln!(new_src, "IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes* g_Il2CppTypeDefinitionSizesTable[{}] =\n{{", image.type_count)?;
+    writeln!(
+        new_src,
+        "IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes* g_Il2CppTypeDefinitionSizesTable[{}] =\n{{",
+        image.type_count
+    )?;
     let arr_start = src
         .find("IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes* g_Il2CppTypeDefinitionSizesTable")
         .context("could not find g_Il2CppTypeDefinitionSizesTable")?;

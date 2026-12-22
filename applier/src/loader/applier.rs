@@ -1,8 +1,8 @@
 use super::metadata_builder::{CodeRegistrationBuilder, Metadata, MetadataRegistrationBuilder};
-use super::{ImportLut, Mod, ModRefs, MOD_IMPORT_LUT};
+use super::{ImportLut, MOD_IMPORT_LUT, Mod, ModRefs};
 use crate::loader::{FixupEntry, ImportLutEntry, MODS};
 use crate::utils::{get_str, offset_len};
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use dlopen::raw::Library;
 use il2cpp_types::*;
 use merge_data::{

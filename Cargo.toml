@@ -1,16 +1,18 @@
 [workspace]
+resolver = "3"
 members = ["data", "applier", "applier/il2cpp_types"]
 
 [package]
 name = "qmerge"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.100"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
 merge_data = { path = "./data" }
-il2cpp_metadata_raw = { git = "https://github.com/StackDoubleFlow/brocolib.git" }
+il2cpp_metadata_raw = { git = "https://github.com/StackDoubleFlow/brocolib.git", rev = "00d4a6b88554a6945865155c3d9dae1dc652ba33" }
 clap = { version = "3.1", features = ["derive"] }
 color-eyre = "0.6"
 toml = "0.5"
@@ -23,4 +25,4 @@ tracing = "0.1"
 tracing-subscriber = "0.3"
 
 [patch.crates-io]
-bad64-sys = { git = "https://github.com/StackDoubleFlow/bad64-sys" }
+bad64-sys = { git = "https://github.com/StackDoubleFlow/bad64-sys", rev = "f112eb296439c7225d6f1cb3fdca6c6c1dbb11dd" }

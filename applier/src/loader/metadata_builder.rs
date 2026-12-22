@@ -1,5 +1,5 @@
 use super::{CODE_REGISTRATION, METADATA_REGISTRATION};
-use anyhow::{ensure, Result};
+use anyhow::{Result, ensure};
 use il2cpp_types::*;
 use std::ffi::CStr;
 use std::mem::size_of;
@@ -8,7 +8,7 @@ use std::slice;
 const SANITY: i32 = 0xFAB11BAFu32 as i32;
 
 unsafe fn table_from_raw<T: Clone>(offset_ptr: *const u8, count: i32) -> Vec<T> {
-    slice::from_raw_parts(offset_ptr.cast(), count as usize / size_of::<T>()).to_vec()
+    unsafe { slice::from_raw_parts(offset_ptr.cast(), count as usize / size_of::<T>()).to_vec() }
 }
 
 fn table_size<T>(table: &Vec<T>) -> usize {
@@ -16,9 +16,11 @@ fn table_size<T>(table: &Vec<T>) -> usize {
 }
 
 unsafe fn write_to_table<T>(ptr: *mut u8, data: T) -> *mut u8 {
-    let ptr = ptr.cast::<T>();
-    ptr.write(data);
-    ptr.offset(1).cast()
+    unsafe {
+        let ptr = ptr.cast::<T>();
+        ptr.write(data);
+        ptr.offset(1).cast()
+    }
 }
 
 macro_rules! metadata {
@@ -33,7 +35,7 @@ macro_rules! metadata {
         }
 
         impl Metadata {
-            pub unsafe fn from_raw(original: *const u8) -> Result<Self> {
+            pub unsafe fn from_raw(original: *const u8) -> Result<Self> { unsafe {
                 let header: &Il2CppGlobalMetadataHeader = &*original.cast();
                 ensure!(header.sanity == SANITY);
                 ensure!(header.version == 24);
@@ -47,7 +49,7 @@ macro_rules! metadata {
                         $name,
                     )*
                 })
-            }
+            }}
 
             pub fn build(self) -> *const u8 {
                 let size = size_of::<Il2CppGlobalMetadataHeader>() $(+ table_size(&self.$name))*;
@@ -173,36 +175,38 @@ impl CodeRegistrationBuilder {
     }
 
     pub unsafe fn from_raw(raw: *mut *const Il2CppCodeRegistration) -> Self {
-        let cr = &**raw;
+        unsafe {
+            let cr = &**raw;
 
-        Self {
-            raw,
+            Self {
+                raw,
 
-            generic_method_pointers: slice::from_raw_parts(
-                cr.genericMethodPointers,
-                cr.genericMethodPointersCount as usize,
-            )
-            .to_vec(),
-            generic_adjustor_thunks: slice::from_raw_parts(
-                cr.genericAdjustorThunks,
-                cr.genericMethodPointersCount as usize,
-            )
-            .to_vec(),
-            invoker_pointers: slice::from_raw_parts(
-                cr.invokerPointers,
-                cr.invokerPointersCount as usize,
-            )
-            .to_vec(),
-            custom_attribute_generators: slice::from_raw_parts(
-                cr.customAttributeGenerators,
-                cr.customAttributeCount as usize,
-            )
-            .to_vec(),
-            code_gen_modules: slice::from_raw_parts(
-                cr.codeGenModules,
-                cr.codeGenModulesCount as usize,
-            )
-            .to_vec(),
+                generic_method_pointers: slice::from_raw_parts(
+                    cr.genericMethodPointers,
+                    cr.genericMethodPointersCount as usize,
+                )
+                .to_vec(),
+                generic_adjustor_thunks: slice::from_raw_parts(
+                    cr.genericAdjustorThunks,
+                    cr.genericMethodPointersCount as usize,
+                )
+                .to_vec(),
+                invoker_pointers: slice::from_raw_parts(
+                    cr.invokerPointers,
+                    cr.invokerPointersCount as usize,
+                )
+                .to_vec(),
+                custom_attribute_generators: slice::from_raw_parts(
+                    cr.customAttributeGenerators,
+                    cr.customAttributeCount as usize,
+                )
+                .to_vec(),
+                code_gen_modules: slice::from_raw_parts(
+                    cr.codeGenModules,
+                    cr.codeGenModulesCount as usize,
+                )
+                .to_vec(),
+            }
         }
     }
 
@@ -249,38 +253,46 @@ impl MetadataRegistrationBuilder {
         raw: *mut *const Il2CppMetadataRegistration,
         metadata_usages_count: u32,
     ) -> Self {
-        let mr = &**raw;
+        unsafe {
+            let mr = &**raw;
 
-        Self {
-            raw,
+            Self {
+                raw,
 
-            generic_classes: slice::from_raw_parts(
-                mr.genericClasses,
-                mr.genericClassesCount as usize,
-            )
-            .to_vec(),
-            generic_insts: slice::from_raw_parts(mr.genericInsts, mr.genericInstsCount as usize)
+                generic_classes: slice::from_raw_parts(
+                    mr.genericClasses,
+                    mr.genericClassesCount as usize,
+                )
                 .to_vec(),
-            generic_method_table: slice::from_raw_parts(
-                mr.genericMethodTable,
-                mr.genericMethodTableCount as usize,
-            )
-            .to_vec(),
-            types: slice::from_raw_parts(mr.types, mr.typesCount as usize).to_vec(),
-            method_specs: slice::from_raw_parts(mr.methodSpecs, mr.methodSpecsCount as usize)
+                generic_insts: slice::from_raw_parts(
+                    mr.genericInsts,
+                    mr.genericInstsCount as usize,
+                )
                 .to_vec(),
-            field_offsets: slice::from_raw_parts(mr.fieldOffsets, mr.fieldOffsetsCount as usize)
+                generic_method_table: slice::from_raw_parts(
+                    mr.genericMethodTable,
+                    mr.genericMethodTableCount as usize,
+                )
                 .to_vec(),
-            type_definition_sizes: slice::from_raw_parts(
-                mr.typeDefinitionsSizes,
-                mr.typeDefinitionsSizesCount as usize,
-            )
-            .to_vec(),
-            metadata_usages: slice::from_raw_parts(
-                mr.metadataUsages,
-                metadata_usages_count as usize,
-            )
-            .to_vec(),
+                types: slice::from_raw_parts(mr.types, mr.typesCount as usize).to_vec(),
+                method_specs: slice::from_raw_parts(mr.methodSpecs, mr.methodSpecsCount as usize)
+                    .to_vec(),
+                field_offsets: slice::from_raw_parts(
+                    mr.fieldOffsets,
+                    mr.fieldOffsetsCount as usize,
+                )
+                .to_vec(),
+                type_definition_sizes: slice::from_raw_parts(
+                    mr.typeDefinitionsSizes,
+                    mr.typeDefinitionsSizesCount as usize,
+                )
+                .to_vec(),
+                metadata_usages: slice::from_raw_parts(
+                    mr.metadataUsages,
+                    metadata_usages_count as usize,
+                )
+                .to_vec(),
+            }
         }
     }
 

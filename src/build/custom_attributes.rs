@@ -15,7 +15,7 @@ pub fn transform<'src>(
     src: &'src str,
     mod_id: &str,
     compile_command: &mut CompileCommand,
-    image: &Il2CppImageDefinition,
+    _image: &Il2CppImageDefinition,
     transformed_path: &Path,
     metadata_usage_names: &mut HashSet<String>,
     function_usages: &mut ModFunctionUsages<'src>,

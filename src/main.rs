@@ -1,5 +1,3 @@
-#![feature(once_cell)]
-
 mod adb;
 mod build;
 mod cli;

@@ -13,12 +13,12 @@ use crate::config::Config;
 use crate::manifest::{Manifest, Mod};
 use crate::utils::platform_executable;
 use clang::CompileCommand;
-use color_eyre::eyre::{bail, ContextCompat, Result, WrapErr};
-use data::{get_str, offset_len, ModDataBuilder, RuntimeMetadata};
+use color_eyre::eyre::{ContextCompat, Result, WrapErr, bail};
+use data::{ModDataBuilder, RuntimeMetadata, get_str, offset_len};
 use function_usages::ModFunctionUsages;
 use il2cpp_metadata_raw::{Il2CppImageDefinition, Metadata};
 use merge_data::CodeTableSizes;
-use parser::{is_included_ty, try_parse_call, FnDecl};
+use parser::{FnDecl, is_included_ty, try_parse_call};
 use runtime_metadata::TypeDefinitionsFile;
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
@@ -91,7 +91,7 @@ pub struct StructDef<'src> {
     parent: Option<&'src str>,
 }
 
-fn find_struct_defs(sources: &[String]) -> (HashSet<&str>, HashMap<&str, StructDef>) {
+fn find_struct_defs(sources: &[String]) -> (HashSet<&str>, HashMap<&str, StructDef<'_>>) {
     let mut struct_fds = HashSet::new();
     let mut struct_defs = HashMap::new();
     for src in sources {
@@ -283,7 +283,8 @@ pub fn build(regen_cpp: Option<String>, config: &mut Config) -> Result<()> {
             Command::new(mono_path)
         };
         // Fix for System.ConsoleDriver type initializer
-        command.env("TERM", "xterm")
+        command
+            .env("TERM", "xterm")
             // Rider adds this which breaks things apparently
             .env_remove("MONO_GAC_PREFIX")
             .arg(il2cpp_path)
@@ -291,9 +292,7 @@ pub fn build(regen_cpp: Option<String>, config: &mut Config) -> Result<()> {
             .arg("--directory=./build/Managed")
             .arg("--generatedcppdir=./build/sources/cpp");
         debug!("il2cpp command: {:?}", &command);
-        command
-            .status()
-            .context("il2cpp command failed")?;
+        command.status().context("il2cpp command failed")?;
     }
 
     let metadata_data = fs::read(cpp_path.join("Data/Metadata/global-metadata.dat"))

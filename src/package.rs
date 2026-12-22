@@ -1,6 +1,6 @@
 use crate::config::Config;
 use crate::manifest::Manifest;
-use color_eyre::eyre::{bail, ContextCompat, Result, WrapErr};
+use color_eyre::eyre::{ContextCompat, Result, WrapErr, bail};
 use serde::Serialize;
 use std::fs::{self, File, OpenOptions};
 use std::io::Write;

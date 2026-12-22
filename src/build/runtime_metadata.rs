@@ -1,4 +1,4 @@
-use color_eyre::eyre::{bail, ContextCompat, Result};
+use color_eyre::eyre::{ContextCompat, Result, bail};
 use std::collections::HashMap;
 
 use super::parser::SourceParser;
@@ -244,7 +244,7 @@ pub struct SourceGenericInst<'src> {
     pub types: Vec<&'src str>,
 }
 
-pub fn parse_inst_defs(src: &str) -> Result<(Vec<SourceGenericInst>, HashMap<&str, usize>)> {
+pub fn parse_inst_defs(src: &str) -> Result<(Vec<SourceGenericInst<'_>>, HashMap<&str, usize>)> {
     let parser = SourceParser::new(src);
 
     let mut insts = HashMap::new();

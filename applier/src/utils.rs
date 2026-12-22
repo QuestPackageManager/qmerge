@@ -5,7 +5,7 @@ use crate::codegen_api::{
     _ZN6il2cpp2vm12ClassInlines19InitFromCodegenSlowEP11Il2CppClass,
     _ZN6il2cpp2vm13MetadataCache34GetTypeInfoFromTypeDefinitionIndexEi,
 };
-use anyhow::{ensure, Context, Result};
+use anyhow::{Context, Result, ensure};
 use il2cpp_types::{
     FieldInfo, Il2CppClass, Il2CppImage, Il2CppType, Il2CppTypeEnum_IL2CPP_TYPE_CLASS,
     Il2CppTypeEnum_IL2CPP_TYPE_VALUETYPE, TypeDefinitionIndex,
@@ -34,15 +34,19 @@ pub fn get_str(data: &[u8], offset: usize) -> Result<&str> {
 }
 
 pub unsafe fn ensure_class_init(class: *mut Il2CppClass) {
-    if (*class).initialized_and_no_error() == 0 {
-        _ZN6il2cpp2vm12ClassInlines19InitFromCodegenSlowEP11Il2CppClass(class);
+    unsafe {
+        if (*class).initialized_and_no_error() == 0 {
+            _ZN6il2cpp2vm12ClassInlines19InitFromCodegenSlowEP11Il2CppClass(class);
+        }
     }
 }
 
 pub unsafe fn get_fields(class: *mut Il2CppClass) -> &'static [FieldInfo] {
-    ensure_class_init(class);
-    let class = &*class;
-    slice::from_raw_parts(class.fields, class.field_count as usize)
+    unsafe {
+        ensure_class_init(class);
+        let class = &*class;
+        slice::from_raw_parts(class.fields, class.field_count as usize)
+    }
 }
 
 fn get_class_from_idx(idx: TypeDefinitionIndex) -> &'static Il2CppClass {

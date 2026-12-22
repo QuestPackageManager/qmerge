@@ -1,4 +1,4 @@
-use libc::{mprotect, sysconf, PROT_EXEC, PROT_READ, PROT_WRITE, _SC_PAGE_SIZE};
+use libc::{_SC_PAGE_SIZE, PROT_EXEC, PROT_READ, PROT_WRITE, mprotect, sysconf};
 use std::mem::take;
 use std::sync::{LazyLock, Mutex};
 

@@ -4,7 +4,7 @@ pub mod metadata_builder;
 use crate::data_dirs::{EXEC_PATH, MOD_DATA_PATH};
 use crate::natives::NATIVE_MAP;
 use crate::xref;
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use applier::ModLoader;
 use dlopen::raw::Library;
 use il2cpp_types::{Il2CppCodeRegistration, Il2CppMetadataRegistration};

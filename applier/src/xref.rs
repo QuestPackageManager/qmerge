@@ -1,7 +1,7 @@
 use crate::data_dirs::MOD_DATA_PATH;
 use crate::loader::metadata_builder::{CodeRegistrationBuilder, Metadata};
 use crate::utils::{get_str, offset_len};
-use anyhow::{anyhow, bail, Context, Result};
+use anyhow::{Context, Result, anyhow, bail};
 use bad64::{Imm, Instruction, Op, Operand};
 use dlopen::raw::Library;
 use serde::Deserialize;
@@ -125,9 +125,11 @@ pub struct XRefData {
 }
 
 unsafe fn load_ins(addr: *const u32) -> Result<Instruction> {
-    let data = addr.read();
-    bad64::decode(data, addr as u64)
-        .map_err(|err| anyhow!("decode error during xref walk: {}", err))
+    unsafe {
+        let data = addr.read();
+        bad64::decode(data, addr as u64)
+            .map_err(|err| anyhow!("decode error during xref walk: {}", err))
+    }
 }
 
 pub fn get_data_symbol<T>(name: &str) -> Result<*mut T> {
@@ -220,21 +222,28 @@ pub fn get_symbol(name: &str) -> Result<*const ()> {
                             match (ins.op(), ins.operands()) {
                                 (
                                     Op::LDR,
-                                    [Operand::Reg { .. }, Operand::MemOffset {
-                                        reg: a,
-                                        offset: Imm::Signed(imm),
-                                        ..
-                                    }],
+                                    [
+                                        Operand::Reg { .. },
+                                        Operand::MemOffset {
+                                            reg: a,
+                                            offset: Imm::Signed(imm),
+                                            ..
+                                        },
+                                    ],
                                 ) if reg == *a => {
                                     addr = ((base as i64) + imm) as _;
                                     break;
                                 }
                                 (
                                     Op::ADD,
-                                    [Operand::Reg { .. }, Operand::Reg { reg: a, .. }, Operand::Imm64 {
-                                        imm: Imm::Unsigned(imm),
-                                        ..
-                                    }],
+                                    [
+                                        Operand::Reg { .. },
+                                        Operand::Reg { reg: a, .. },
+                                        Operand::Imm64 {
+                                            imm: Imm::Unsigned(imm),
+                                            ..
+                                        },
+                                    ],
                                 ) if reg == *a => {
                                     addr = (base + imm) as _;
                                     break;

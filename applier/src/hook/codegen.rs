@@ -4,11 +4,9 @@ use super::{CodegenMethod, ParamInjection};
 use crate::utils::{get_fields, get_method_pointer};
 use il2cpp_types::FieldInfo;
 use inline_hook::Hook;
-use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
-use std::mem::transmute;
 use std::slice;
-use tracing::{debug, instrument};
+use tracing::debug;
 
 enum DataFixupInfo {
     Addr(usize),
@@ -227,7 +225,7 @@ impl<'a> HookGenerator<'a> {
         original: &CodegenMethod,
         is_instance: bool,
         reserve_call_stack: u32,
-    ) -> HookGenerator {
+    ) -> HookGenerator<'_> {
         let max_param_spill = reserve_call_stack.max(original.layout.stack_size);
 
         let mut hook_gen = HookGenerator {
@@ -300,7 +298,6 @@ impl<'a> HookGenerator<'a> {
                 self.stack_offset += arg.size as u32;
             }
             ParameterStorage::Unallocated => unreachable!(),
-            _ => todo!("stack alloc storage {:?}", arg.storage),
         }
         stack_offset
     }
@@ -337,7 +334,6 @@ impl<'a> HookGenerator<'a> {
                 }
             }
             ParameterStorage::Unallocated => unreachable!(),
-            _ => todo!("store parameter storage {:?}", arg.storage),
         }
     }
 
@@ -388,7 +384,6 @@ impl<'a> HookGenerator<'a> {
                 }
             }
             ParameterStorage::Unallocated => unreachable!(),
-            _ => todo!("load parameter storage {:?}", to.storage),
         }
     }
 
@@ -414,7 +409,7 @@ impl<'a> HookGenerator<'a> {
         }
 
         let branch_offset = (self.code.code.len() - branch_idx) as u32;
-        self.code.code[branch_idx] |= (branch_offset << 5);
+        self.code.code[branch_idx] |= branch_offset << 5;
     }
 
     fn inject_field(&mut self, field: &FieldInfo, arg: &Arg, byref: bool) {

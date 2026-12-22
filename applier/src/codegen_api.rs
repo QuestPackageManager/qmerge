@@ -1,14 +1,12 @@
-use crate::loader::{MODS, MOD_IMPORT_LUT};
+use crate::loader::{MOD_IMPORT_LUT, MODS};
 use crate::utils::get_method_pointer;
 use crate::xref;
-use anyhow::{ensure, Context, Result};
 use applier_proc_macro::proxy_codegen_api;
-use il2cpp_types::{Il2CppAssembly, Il2CppClass, Il2CppImage, MethodInfo, TypeDefinitionIndex};
-use std::ffi::{CStr, CString};
+use il2cpp_types::{Il2CppClass, MethodInfo, TypeDefinitionIndex};
+use std::ffi::CStr;
 use std::mem::transmute;
 use std::os::raw::c_char;
 use std::sync::{LazyLock, OnceLock};
-use tracing::info;
 
 pub fn get_method_info_from_idx(idx: usize) -> &'static MethodInfo {
     static FN_ADDR: OnceLock<extern "C" fn(i32) -> *const MethodInfo> = OnceLock::new();
@@ -22,7 +20,7 @@ pub fn get_method_info_from_idx(idx: usize) -> &'static MethodInfo {
     unsafe { &*fn_addr(idx as i32) }
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn merge_codegen_resolve_method(
     mod_id: *const c_char,
     method_ref_idx: usize,
@@ -32,7 +30,7 @@ pub extern "C" fn merge_codegen_resolve_method(
     let method_info = get_method_info_from_idx(method_idx);
     method_info.methodPointer
 }
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn merge_codegen_initialize_method(
     mod_id: *const c_char,
     metadata_usage_idx: usize,

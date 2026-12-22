@@ -1,9 +1,9 @@
 use super::clang::CompileCommand;
 use super::data::ModDataBuilder;
 use super::function_usages::ModFunctionUsages;
-use super::{add_cpp_ty, find_struct_defs, FnDecl, StructDef};
+use super::{FnDecl, StructDef, add_cpp_ty, find_struct_defs};
 use crate::build::try_parse_call;
-use color_eyre::eyre::{bail, ContextCompat, Result};
+use color_eyre::eyre::{ContextCompat, Result, bail};
 use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 use std::fs;
