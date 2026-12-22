@@ -1,11 +1,11 @@
 [package]
 name = "il2cpp_types"
-version = "0.1.0"
-edition = "2021"
-
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+description = "Bindings to the headers of libil2cpp, for Unity 2019.4"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 
 [build-dependencies]
-bindgen = "0.60.1"
+bindgen = "0.72"

@@ -1,0 +1,17 @@
+[package]
+name = "merge_loader"
+description = "Adds the types of C# mods to il2cpp's metadata"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+dlopen.workspace = true
+il2cpp_types.workspace = true
+inline_hook.workspace = true
+merge_data.workspace = true
+merge_metadata_v24.workspace = true
+merge_xref.workspace = true
+topological-sort = "0.1"
+tracing.workspace = true

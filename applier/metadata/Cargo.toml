@@ -1,0 +1,10 @@
+[package]
+name = "merge_metadata_v24"
+description = "Reads il2cpp's metadata v24.5 and its registrations, and builds changed ones"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+il2cpp_types.workspace = true

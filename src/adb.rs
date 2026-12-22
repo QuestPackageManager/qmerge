@@ -1,6 +1,6 @@
-use crate::config::Config;
-use crate::manifest::Manifest;
-use color_eyre::eyre::{anyhow, Result};
+use color_eyre::eyre::{Result, anyhow};
+use merge_project::config::Config;
+use merge_project::manifest::Manifest;
 use std::fs::File;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus};
