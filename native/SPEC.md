@@ -40,6 +40,7 @@ The manifest exists because the types have to be created long before most mods a
 | `api` | `qmerge-rs` | what mods depend on: `merge_type!`, `Field<T>`, `libil2cpp` |
 | `macros` | `qmerge-macros` | the implementation of `merge_type!` |
 | `gen` | `qmerge-gen` | the command that writes a library's manifest |
+| [`../log`](../log) | `merge_log` | logging, through paper. The C# pipeline shares it |
 | [`../data`](../data) | `merge_data` | the manifest format, as serde structs. The C# pipeline shares it |
 | `examples/test_mod` | `test_mod` | an example, and the subject of the tests |
 
@@ -411,7 +412,7 @@ calling convention. One invoker serves all added methods, and exceptions pass th
 
 | qmod | Files |
 | --- | --- |
-| qmerge | `libqmerge.so` in `modFiles`, so that it is set up before il2cpp starts |
+| qmerge | `libqmerge.so` in `modFiles`, so that it is set up before il2cpp starts; a dependency on `paper2_scotland2`, whose library it links with |
 | a mod | its library in `lateModFiles` or `modFiles`; its manifests through `fileCopies` to `/sdcard/ModData/<game>/Modloader/mods/`; a dependency on `qmerge` |
 
 `scripts/qmod.sh` makes both for the example, in `target/qmod`. `GAME` sets the package, by
@@ -419,7 +420,9 @@ default Beat Saber's.
 
 qmerge cannot be installed together with the Merge qmod, as both hook `LoadMetadataFile`.
 
-Messages are in the log under the tag `QMerge`: each created type, and every error.
+Messages go through [paper](https://github.com/Fernthedev/paperlog) under the tag `QMerge`: each
+created type, and every error. They are in logcat, and in `/sdcard/ModData/<game>/logs2/QMerge.log`.
+Before qmerge ends the game, it waits until paper has written the reason.
 
 ## 8. Tests
 

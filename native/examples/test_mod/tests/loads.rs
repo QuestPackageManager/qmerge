@@ -13,6 +13,8 @@ use test_mod::{BigCounter, Hit, ScoreCounter};
 #[test]
 fn il2cpp_and_rust_agree() {
     let Some(game) = Game::load() else { return };
+    // The reason, if a type is missing
+    merge_log::init("QMerge");
     let (registration, code) = game.registrations();
     let manifests: Vec<_> = library::manifests()
         .iter()

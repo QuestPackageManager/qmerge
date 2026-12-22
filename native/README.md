@@ -66,10 +66,13 @@ of qmerge itself.
 | `runtime` | `libqmerge.so`, the mod that adds the types of manifests |
 | `api` (`qmerge-rs`), `macros` | `merge_type!`, and what its code needs |
 | `gen` (`qmerge-gen`) | from the library to the manifest |
+| [`../log`](../log/src/lib.rs) (`merge_log`) | logging through paper |
 | [`../data`](../data/src/lib.rs) (`merge_data`) | the format of the manifest: `MergeModData` as JSON, which the C# pipeline writes too. Any language may write one |
 
 - A manifest with an error creates none of its types. The others still load, and
-  the log (`adb logcat -s QMerge`) says what is wrong.
+  the log says what is wrong: `adb logcat -s QMerge`, or
+  `/sdcard/ModData/<game>/logs2/QMerge.log`. Both come from
+  [paper](https://github.com/Fernthedev/paperlog), which qmerge depends on.
 - A manifest from another build of the library ends the game at the first call,
   with a message to run `qmerge-gen` again. Otherwise it would corrupt memory.
 - So does a call before the library is open, which only happens if C# uses the type

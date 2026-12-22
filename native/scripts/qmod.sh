@@ -23,9 +23,14 @@ cat > "$out/qmerge/mod.json" <<JSON
   "id": "qmerge",
   "author": "StackDoubleFlow",
   "version": "$version",
+  "modloader": "Scotland2",
   "packageId": "$game",
   "description": "Adds the types of mods to il2cpp's metadata",
-  "dependencies": [],
+  "dependencies": [{
+    "id": "paper2_scotland2",
+    "version": "^4.8.1",
+    "downloadIfMissing": "https://github.com/Fernthedev/paperlog/releases/download/v4.8.1/paper2_scotland2.qmod"
+  }],
   "modFiles": ["libqmerge.so"],
   "lateModFiles": [],
   "libraryFiles": [],
@@ -45,6 +50,7 @@ cat > "$out/test_mod/mod.json" <<JSON
   "id": "test_mod",
   "author": "qmerge",
   "version": "$version",
+  "modloader": "Scotland2",
   "packageId": "$game",
   "description": "Every kind of type that merge_type! can declare",
   "dependencies": [{ "id": "qmerge", "version": "^$version" }],

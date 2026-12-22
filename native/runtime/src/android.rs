@@ -1,9 +1,10 @@
 //! What scotland2 calls, and the hook.
 
-use crate::{Result, add_types, log, memory};
+use crate::{Result, add_types, memory};
 use std::ffi::{CStr, c_char, c_void};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
+use tracing::{error, info};
 
 /// scotland2's `CModInfo`
 #[repr(C)]
@@ -31,10 +32,10 @@ pub unsafe extern "C" fn setup(info: *mut ModInfo) {
         info.version = VERSION.as_ptr();
         info.version_long = 0;
     }
-    std::panic::set_hook(Box::new(|panic| log::error(&panic.to_string())));
+    merge_log::init("QMerge");
     match unsafe { install() } {
-        Ok(()) => log::info("waiting for il2cpp to start"),
-        Err(error) => log::error(&format!("no types will be created: {error}")),
+        Ok(()) => info!("waiting for il2cpp to start"),
+        Err(error) => error!("no types will be created: {error}"),
     }
 }
 
@@ -62,7 +63,7 @@ unsafe extern "C" fn load_metadata_file(name: *const c_char) -> *const u8 {
     match result {
         Ok(changed) => changed.unwrap_or(original),
         Err(error) => {
-            log::error(&format!("no types were created: {error}"));
+            error!("no types were created: {error}");
             original
         }
     }
@@ -97,7 +98,7 @@ fn default_directory() -> Option<PathBuf> {
 /// All JSON files next to mods, in a fixed order.
 fn manifests() -> Vec<(String, String)> {
     let Some(root) = modloader_directory().or_else(default_directory) else {
-        log::error("cannot find the directory of the mods");
+        error!("cannot find the directory of the mods");
         return Vec::new();
     };
     let mut paths = Vec::new();
@@ -110,7 +111,7 @@ fn manifests() -> Vec<(String, String)> {
     let read = |path: PathBuf| match std::fs::read_to_string(&path) {
         Ok(text) => Some((path.display().to_string(), text)),
         Err(error) => {
-            log::error(&format!("{}: {error}", path.display()));
+            error!("{}: {error}", path.display());
             None
         }
     };

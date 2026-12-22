@@ -18,7 +18,6 @@ pub mod attributes;
 #[cfg(target_arch = "aarch64")]
 pub mod invoker;
 pub mod loader;
-pub mod log;
 pub mod memory;
 pub mod stub;
 
@@ -47,7 +46,7 @@ pub unsafe fn add_types(
                 names.push(name);
                 parsed.push(manifest);
             }
-            Some(Err(error)) => log::error(&format!("{name}: {error}")),
+            Some(Err(error)) => tracing::error!("{name}: {error}"),
         }
     }
     if parsed.is_empty() {
@@ -62,10 +61,10 @@ pub unsafe fn add_types(
         let mut builder = builder::Builder::new(metadata, *registration, &*code);
 
         for (i, error) in loader::load_all(&mut builder, &parsed) {
-            log::error(&format!("{}: no type was created: {error}", names[i]));
+            tracing::error!("{}: no type was created: {error}", names[i]);
         }
         for class in builder.added_types() {
-            log::info(&format!("created {}", builder.name(class)));
+            tracing::info!("created {}", builder.name(class));
         }
         memory::make_executable()?;
         memory::make_writable(registration)?;

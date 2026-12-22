@@ -185,6 +185,7 @@ fn find<'a>(builder: &'a Builder, name: &str) -> (i32, &'a TypeDefinition) {
 #[test]
 fn adds_types() {
     let Some(game) = Game::load() else { return };
+    merge_log::init("QMerge");
     let (registration, code) = game.registrations();
     let (base_modules, base_types) = unsafe { ((*code).module_count, (*registration).type_count) };
     let example = json(&example());

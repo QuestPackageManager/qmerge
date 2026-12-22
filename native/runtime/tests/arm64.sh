@@ -11,7 +11,7 @@ DOCKERFILE
 
 cargo fetch --locked --target aarch64-unknown-linux-gnu
 docker run --rm --network none --user "$(id -u):$(id -g)" \
-    --volume "$PWD:/work" --workdir /work --volume "$PWD/../data:/data:ro" \
+    --volume "$PWD:/work" --workdir /work --volume "$PWD/../data:/data:ro" --volume "$PWD/../log:/log:ro" \
     --volume "${RUSTUP_HOME:-$HOME/.rustup}:/rustup:ro" --env RUSTUP_HOME=/rustup \
     --volume "${CARGO_HOME:-$HOME/.cargo}/registry:/cargo/registry:ro" --env CARGO_HOME=/cargo \
     --volume "${CARGO_HOME:-$HOME/.cargo}/git:/cargo/git:ro" \

@@ -17,6 +17,7 @@ qmerge-rs = { path = "../../api" }
 libc = "0.2"
 qmerge-gen = { path = "../../gen" }
 merge_data = { path = "../../../data" }
+merge_log = { path = "../../../log" }
 qmerge-metadata = { path = "../../metadata" }
 qmerge-runtime = { path = "../../runtime" }
 serde_json = "1"

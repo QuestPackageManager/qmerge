@@ -86,7 +86,8 @@ extern "C" fn resolve(pending: &'static Pending) -> *mut () {
             target
         }
         Err(error) => {
-            crate::log::error(&format!("cannot call {}: {error}", pending.method));
+            tracing::error!("cannot call {}: {error}", pending.method);
+            merge_log::flush();
             std::process::abort()
         }
     }

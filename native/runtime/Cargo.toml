@@ -14,5 +14,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 libc = "0.2"
 merge_data = { path = "../../data" }
+merge_log = { path = "../../log" }
 qmerge-metadata = { path = "../metadata" }
 serde_json = "1"
+tracing = "0.1"
