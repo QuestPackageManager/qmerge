@@ -55,6 +55,32 @@ Unity version | IL2CPP version | Support
 2021.1.0-2021.1.x | 27.2 | Unsupported
 6000.x | 39 | In Progress, in [native/](native/README.md)
 
+## Crates
+
+On the PC:
+
+Crate | What it does
+--- | ---
+`qmerge` | The command line. Features: `csharp` (`build`), `adb` (`upload`, `run`), `package`
+`merge_csharp_build` ([csharp_build/](csharp_build)) | Compiles a C# mod with il2cpp, and writes its manifest
+`merge_project` ([project/](project)) | The configuration, and the `QMerge.toml` of a mod
+`merge_data` ([data/](data)) | The manifest, as JSON through serde. Used in the game too
+
+In the game:
+
+Crate | What it does
+--- | ---
+`merge_applier` ([applier/](applier)) | The mod itself: only sets up the others. Features: `hooking`, `logging`
+`merge_csharp` ([applier/csharp/](applier/csharp)) | What the compiled code of C# mods and QMergeCore call. Same features
+`merge_loader` ([applier/loader/](applier/loader)) | Loads C# mods into il2cpp's metadata
+`merge_hook` ([applier/hook/](applier/hook)) | Prefix and postfix hooks on C# methods
+`merge_il2cpp` ([applier/il2cpp/](applier/il2cpp)) | Classes and methods of the running game
+`merge_xref` ([applier/xref/](applier/xref)) | Finds what libil2cpp does not export. Features: `metadata-roots` (start at C# methods), `macros`
+`merge_metadata_v24` ([applier/metadata/](applier/metadata)) | Reads and builds il2cpp's metadata v24.5
+`il2cpp_types` ([applier/il2cpp_types/](applier/il2cpp_types)) | Bindings to Unity's headers
+
+All features are on by default.
+
 ## Acknowledgements and Other
 
 These are some of people and their repositories that have been a tremendous help in the development of qmerge:

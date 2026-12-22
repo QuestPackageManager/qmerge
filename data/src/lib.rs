@@ -11,7 +11,7 @@
 
 mod tables;
 
-pub use tables::{kind, IS_VALUE_TYPE};
+pub use tables::{IS_VALUE_TYPE, kind};
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;

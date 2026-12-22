@@ -1,26 +1,75 @@
 [workspace]
-members = ["data", "applier", "applier/il2cpp_types"]
+resolver = "3"
+members = [
+    "applier",
+    "applier/csharp",
+    "applier/hook",
+    "applier/il2cpp",
+    "applier/il2cpp_types",
+    "applier/loader",
+    "applier/metadata",
+    "applier/xref",
+    "applier/xref/macros",
+    "csharp_build",
+    "data",
+    "project",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+
+[workspace.dependencies]
+# On the PC
+merge_csharp_build = { path = "csharp_build" }
+merge_project = { path = "project" }
+# In the game
+il2cpp_types = { path = "applier/il2cpp_types" }
+merge_csharp = { path = "applier/csharp", default-features = false }
+merge_hook = { path = "applier/hook" }
+merge_il2cpp = { path = "applier/il2cpp" }
+merge_loader = { path = "applier/loader" }
+merge_metadata_v24 = { path = "applier/metadata" }
+merge_xref = { path = "applier/xref" }
+merge_xref_macros = { path = "applier/xref/macros" }
+# In both
+merge_data = { path = "data" }
+
+anyhow = "1"
+bad64 = "0.6"
+color-eyre = "0.6"
+dlopen = "0.1"
+inline_hook = { git = "https://github.com/StackDoubleFlow/quest-hook-rs.git", rev = "1b7e5b3e0157a0e99e6079e081a817714978eb50" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.5"
+tracing = "0.1"
 
 [package]
 name = "qmerge"
-version = "0.1.0"
-edition = "2021"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[features]
+default = ["adb", "csharp", "package"]
+# The commands `upload` and `run`
+adb = []
+# The command `build`: compiles a C# mod
+csharp = ["dep:merge_csharp_build"]
+# The command `package`: makes a qmod
+package = ["dep:serde", "dep:serde_json", "dep:zip"]
 
 [dependencies]
-merge_data = { path = "./data" }
-il2cpp_metadata_raw = { git = "https://github.com/StackDoubleFlow/brocolib.git" }
 clap = { version = "3.1", features = ["derive"] }
-color-eyre = "0.6"
-toml = "0.5"
-toml_edit = "0.14"
-serde_json = "1.0"
-serde = { version = "1.0", features = ["derive"] }
-dirs = "4"
-zip = { version = "0.6", features = ["deflate"], default-features = false }
-tracing = "0.1"
+color-eyre.workspace = true
+merge_csharp_build = { workspace = true, optional = true }
+merge_project.workspace = true
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
 tracing-subscriber = "0.3"
+zip = { version = "0.6", features = ["deflate"], default-features = false, optional = true }
 
 [patch.crates-io]
-bad64-sys = { git = "https://github.com/StackDoubleFlow/bad64-sys" }
+bad64-sys = { git = "https://github.com/StackDoubleFlow/bad64-sys", rev = "f112eb296439c7225d6f1cb3fdca6c6c1dbb11dd" }

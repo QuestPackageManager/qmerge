@@ -1,10 +1,11 @@
+# Takes nothing from the workspace: others depend on this crate by its path
 [package]
 name = "merge_data"
+description = "The manifest of a mod: everything to know about its types before it is loaded"
 version = "0.1.0"
-edition = "2021"
-
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+edition = "2024"
+rust-version = "1.100"
 
 [dependencies]
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

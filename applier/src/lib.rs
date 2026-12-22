@@ -1,29 +1,25 @@
-#![feature(once_cell, backtrace)]
-#![feature(naked_functions)]
-#![feature(asm_sym)]
+//! The mod that loads C# mods. It only sets up the crates that do the work.
 
-mod asm;
-mod codegen_api;
 mod data_dirs;
-mod hook;
-mod loader;
-mod natives;
 mod setup;
-mod utils;
-mod xref;
 
-use anyhow::Result;
-use loader::MOD_INIT_FNS;
+use data_dirs::{EXEC_PATH, MOD_DATA_PATH};
+use merge_loader::{Config, MOD_INIT_FNS};
 use tracing::info;
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn setup() {
     setup::setup(env!("CARGO_PKG_NAME"));
     info!("merge applier is setting up");
-    loader::install_hooks();
+    merge_xref::set_data_path(MOD_DATA_PATH.join("xref_gen.json"));
+    merge_loader::install_hooks(Config {
+        mod_data: MOD_DATA_PATH.clone(),
+        exec: EXEC_PATH.clone(),
+        natives: merge_csharp::natives(),
+    });
 }
 
-fn call_plugin_loads() -> Result<()> {
+fn call_plugin_loads() -> anyhow::Result<()> {
     info!("Calling mod initialization methods");
     for init_fn in MOD_INIT_FNS.get().unwrap() {
         unsafe { init_fn() }
@@ -32,7 +28,7 @@ fn call_plugin_loads() -> Result<()> {
     Ok(())
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn load() {
     call_plugin_loads().unwrap();
 }
