@@ -1,6 +1,6 @@
 use color_eyre::eyre::{Result, WrapErr};
 use serde::Deserialize;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 
 #[derive(Deserialize, Debug)]
@@ -31,12 +31,15 @@ pub struct Mod {
     pub load_before: Vec<String>,
     #[serde(default)]
     pub load_after: Vec<String>,
-    /// These files are copied to /sdcard/Android/data/com.beatgames.beatsaber/files/mods/
+    /// These files are copied to /sdcard/ModData/com.beatgames.beatsaber/Modloader/early_mods/
     #[serde(default)]
     pub native_mods: Vec<String>,
-    /// These files are copied to /sdcard/Android/data/com.beatgames.beatsaber/files/libs/
+    /// These files are copied to /sdcard/ModData/com.beatgames.beatsaber/Modloader/libs/
     #[serde(default)]
     pub native_libs: Vec<String>,
+    /// Qmods that this one needs and that are not C# mods, with their versions
+    #[serde(default)]
+    pub native_dependencies: BTreeMap<String, String>,
     /// These files are copied to /sdcard/ModData/com.beatgames.beatsaber/Mods/QMerge/
     #[serde(default)]
     pub core_files: Vec<String>,

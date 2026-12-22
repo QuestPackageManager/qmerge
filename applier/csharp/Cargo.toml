@@ -10,13 +10,13 @@ default = ["hooking", "logging"]
 # QMerge.Hooking.HookManager
 hooking = ["dep:merge_hook"]
 # QMerge.Logging.Logger
-logging = ["dep:ndk-sys"]
+logging = []
 
 [dependencies]
 il2cpp_types.workspace = true
 merge_hook = { workspace = true, optional = true }
 merge_il2cpp.workspace = true
 merge_loader.workspace = true
+merge_log.workspace = true
 merge_xref.workspace = true
-ndk-sys = { version = "0.3", optional = true }
 tracing.workspace = true

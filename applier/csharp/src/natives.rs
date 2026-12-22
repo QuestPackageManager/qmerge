@@ -33,6 +33,7 @@ unsafe extern "C" fn create_hook(
 unsafe extern "C" fn crash(_: *const MethodInfo) {
     unsafe {
         error!("forcing intentional crash");
+        merge_log::flush();
         std::ptr::null_mut::<i32>().write(727);
     }
 }
@@ -40,8 +41,7 @@ unsafe extern "C" fn crash(_: *const MethodInfo) {
 #[cfg(feature = "logging")]
 mod logging {
     use il2cpp_types::{Il2CppString, MethodInfo};
-    use ndk_sys::{__android_log_buf_write, log_id_LOG_ID_MAIN};
-    use std::ffi::CString;
+    use merge_log::Level;
 
     unsafe fn read_string(str_obj: *const Il2CppString) -> String {
         unsafe {
@@ -51,21 +51,23 @@ mod logging {
         }
     }
 
+    /// `priority` is a `Logger.LogPriority`, which has the values of Android.
     pub unsafe extern "C" fn log_message(
         priority: i32,
         tag: *const Il2CppString,
         message: *const Il2CppString,
         _: *const MethodInfo,
     ) {
-        unsafe {
-            let tag = CString::new(read_string(tag)).unwrap();
-            let message = CString::new(read_string(message)).unwrap();
-            __android_log_buf_write(
-                log_id_LOG_ID_MAIN as i32,
-                priority,
-                tag.as_ptr(),
-                message.as_ptr(),
-            );
-        }
+        let level = match priority {
+            2 | 3 => Level::Debug,
+            5 => Level::Warn,
+            6 => Level::Error,
+            7 => Level::Critical,
+            // Silent
+            8 => return,
+            _ => Level::Info,
+        };
+        let (tag, message) = unsafe { (read_string(tag), read_string(message)) };
+        merge_log::write(level, &tag, &message);
     }
 }

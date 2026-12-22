@@ -12,6 +12,7 @@ members = [
     "applier/xref/macros",
     "csharp_build",
     "data",
+    "log",
     "project",
 ]
 
@@ -29,6 +30,7 @@ il2cpp_types = { path = "applier/il2cpp_types" }
 merge_csharp = { path = "applier/csharp", default-features = false }
 merge_hook = { path = "applier/hook" }
 merge_il2cpp = { path = "applier/il2cpp" }
+merge_log = { path = "log" }
 merge_loader = { path = "applier/loader" }
 merge_metadata_v24 = { path = "applier/metadata" }
 merge_xref = { path = "applier/xref" }

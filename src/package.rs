@@ -28,10 +28,11 @@ struct QModJson<'a> {
     id: &'a str,
     author: &'a str,
     version: &'a str,
+    modloader: &'a str,
     package_id: &'a str,
     package_version: &'a str,
     description: &'a str,
-    dependences: Vec<Dependency<'a>>,
+    dependencies: Vec<Dependency<'a>>,
     mod_files: Vec<&'a str>,
     library_files: Vec<&'a str>,
     file_copies: Vec<FileCopy<'a>>,
@@ -48,9 +49,13 @@ pub fn build_package(_config: &mut Config) -> Result<()> {
         .open(qmod_name)?;
     let mut qmod = ZipWriter::new(qmod_file);
 
-    let mut dependences = Vec::new();
-    for (id, version) in &manifest.dependencies {
-        dependences.push(Dependency { id, version })
+    let mut dependencies = Vec::new();
+    for (id, version) in manifest
+        .dependencies
+        .iter()
+        .chain(&plugin.native_dependencies)
+    {
+        dependencies.push(Dependency { id, version })
     }
 
     let mut file_copies = Vec::new();
@@ -115,15 +120,16 @@ pub fn build_package(_config: &mut Config) -> Result<()> {
     }
 
     let json = QModJson {
-        qp_ver: "0.1.1",
+        qp_ver: "1.2.0",
         name: &plugin.name,
         id: &plugin.id,
         author: &plugin.author,
         version: &plugin.version,
+        modloader: "Scotland2",
         package_id: &plugin.app,
         package_version: &plugin.app_version,
         description: &plugin.description,
-        dependences,
+        dependencies,
         mod_files,
         library_files,
         file_copies,
