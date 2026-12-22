@@ -3,6 +3,7 @@ name = "qmerge-metadata"
 description = "Reads il2cpp's metadata v39, and adds types to it"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 

@@ -1,5 +1,0 @@
-[toolchain]
-# The same pin as merge-rs and bs-cordl. Only libil2cpp needs a nightly.
-channel = "nightly-2026-08-13"
-components = ["clippy", "rustfmt"]
-profile = "minimal"
