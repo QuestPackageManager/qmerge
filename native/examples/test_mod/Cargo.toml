@@ -1,0 +1,21 @@
+[package]
+name = "test_mod"
+description = "An example of everything merge_type! can do"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+qmerge-rs = { path = "../../api" }
+
+[dev-dependencies]
+libc = "0.2"
+qmerge-gen = { path = "../../gen" }
+merge_data = { path = "../../../data" }
+qmerge-metadata = { path = "../../metadata" }
+qmerge-runtime = { path = "../../runtime" }
+serde_json = "1"
