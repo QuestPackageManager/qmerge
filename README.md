@@ -1,6 +1,9 @@
 # qmerge
 
-C# Unity IL2CPP modding framework
+Unity IL2CPP modding framework
+
+**The C# project is in maintenance**: it stays at Unity 2019.4, and new work happens in
+[native/](native/README.md), for Unity 6 (metadata v39). What follows is about the C# project.
 
 ## Features
 
@@ -50,6 +53,7 @@ Unity version | IL2CPP version | Support
 2020.2.0-2020.2.3 | 27 | Unsupported
 2020.2.4-2020.3.x | 27.1 | Unsupported
 2021.1.0-2021.1.x | 27.2 | Unsupported
+6000.x | 39 | In Progress, in [native/](native/README.md)
 
 ## Crates
 
