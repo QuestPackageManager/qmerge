@@ -1,38 +1,24 @@
 [package]
 name = "merge_applier"
-version = "0.1.0"
-edition = "2021"
+description = "The mod that loads C# mods"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
 
 [lib]
 crate-type = ["cdylib"]
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[features]
+default = ["hooking", "logging"]
+# Let C# mods hook methods
+hooking = ["merge_csharp/hooking"]
+# Let C# mods write to the log
+logging = ["merge_csharp/logging"]
 
 [dependencies]
-merge_data = { path = "../data" }
-il2cpp_types = { path = "./il2cpp_types" }
-inline_hook = { git = "https://github.com/StackDoubleFlow/quest-hook-rs.git" }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-bad64 = "0.6"
-paranoid-android = "0.2"
-tracing = { version = "0.1", features = [
-    "std",
-    "attributes"
-], default-features = false }
-tracing-subscriber = { version = "0.3", default-features = false }
-tracing-error = { version = "0.2", default-features = false }
-cfg-if = "1"
-dlopen = "0.1"
-anyhow = "1"
-applier_proc_macro = { path = "./proc_macro" }
-topological-sort = "0.1"
-libc = "0.2"
-ndk-sys = "0.3"
-
-[target.'cfg(not(target_os = "android"))'.dependencies]
-tracing-subscriber = { version = "0.3", features = [
-    "fmt",
-    "env-filter",
-    "smallvec",
-], default-features = false }
+anyhow.workspace = true
+merge_csharp.workspace = true
+merge_loader.workspace = true
+merge_log.workspace = true
+merge_xref.workspace = true
+tracing.workspace = true

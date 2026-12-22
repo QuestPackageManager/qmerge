@@ -53,6 +53,7 @@ fn main() {
         // TODO: Can I derive these for specific types only?
         .derive_eq(true)
         .derive_hash(true)
+        .wrap_unsafe_ops(true)
         .generate()
         .expect("Unable to generate bindings");
 

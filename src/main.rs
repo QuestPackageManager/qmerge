@@ -1,12 +1,8 @@
-#![feature(once_cell)]
-
+#[cfg(feature = "adb")]
 mod adb;
-mod build;
 mod cli;
-mod config;
-mod manifest;
+#[cfg(feature = "package")]
 mod package;
-mod utils;
 
 use color_eyre::Result;
 

@@ -1,0 +1,23 @@
+# Takes nothing from the workspace: others depend on this crate by its path
+[package]
+name = "merge_log"
+description = "Sends what is logged with tracing to paper"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+
+[dependencies]
+tracing = "0.1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+paper2_ffi = { git = "https://github.com/Fernthedev/paperlog", tag = "v4.8.1" }
+paper2_tracing = { git = "https://github.com/Fernthedev/paperlog", tag = "v4.8.1" }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+tracing-subscriber = { version = "0.3", features = ["fmt"], default-features = false }
+
+[build-dependencies]
+# Not used here. paper2_ffi turns off the feature with which bindgen finds
+# libclang by itself, and only builds next to a crate that turns it on.
+bindgen = { version = "0.72", default-features = false, features = ["runtime"] }
+quest_build_helper = { git = "https://github.com/QuestPackageManager/quest-hook-rs", rev = "73274c39" }
