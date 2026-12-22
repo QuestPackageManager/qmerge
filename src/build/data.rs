@@ -223,6 +223,7 @@ impl<'md, 'ty> ModDataBuilder<'md, 'ty> {
                 token: param.token,
                 ty: self.add_type(param.type_index as u32)?,
                 default_val,
+                custom_attributes: Vec::new(),
             });
         }
 
@@ -236,6 +237,9 @@ impl<'md, 'ty> ModDataBuilder<'md, 'ty> {
             flags: method_def.flags,
             iflags: method_def.iflags,
             slot: method_def.slot,
+            symbol: None,
+            overrides: None,
+            custom_attributes: Vec::new(),
         })
     }
 
@@ -259,6 +263,7 @@ impl<'md, 'ty> ModDataBuilder<'md, 'ty> {
                 token: field.token,
                 ty: self.add_type(field.type_index)?,
                 default_val,
+                custom_attributes: Vec::new(),
             });
         }
 
@@ -286,10 +291,11 @@ impl<'md, 'ty> ModDataBuilder<'md, 'ty> {
         for property in &self.metadata.properties[properties_range] {
             properties.push(AddedProperty {
                 name: self.get_str(property.name_index)?.to_string(),
-                get: self.add_method(property.get)?,
-                set: self.add_method(property.set)?,
+                get: Some(self.add_method(property.get)?),
+                set: Some(self.add_method(property.set)?),
                 attrs: property.attrs,
                 token: property.token,
+                custom_attributes: Vec::new(),
             });
         }
 
@@ -342,6 +348,11 @@ impl<'md, 'ty> ModDataBuilder<'md, 'ty> {
 
             bitfield: ty_def.bitfield,
             token: ty_def.token,
+
+            native_size: 0,
+            hash: None,
+            hash_symbol: None,
+            custom_attributes: Vec::new(),
         })
     }
 
@@ -447,7 +458,7 @@ impl<'md, 'ty> ModDataBuilder<'md, 'ty> {
         let namespace = get_str(self.metadata.string, type_def.namespace_index as usize)?;
 
         let desc = TypeDefDescription {
-            image: self.add_image(image_idx)?,
+            image: Some(self.add_image(image_idx)?),
             decl_type: self.add_decl_ty(type_def.declaring_type_index)?,
             name: name.to_owned(),
             namespace: namespace.to_owned(),
@@ -645,6 +656,8 @@ impl<'md, 'ty> ModDataBuilder<'md, 'ty> {
             .mod_definitions
             .context("tried to build mod data without mod defintions")?;
         Ok(MergeModData {
+            merge_data_version: merge_data::VERSION,
+            code_file: None,
             code_table_sizes,
 
             image_descriptions: self.images,

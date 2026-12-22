@@ -573,7 +573,10 @@ impl<'md> ModLoader<'md> {
                     namespace: ty_def_desc.namespace.to_string(),
                     decl_ty,
                 };
-                let image_idx = image_refs[ty_def_desc.image];
+                let image = ty_def_desc.image.with_context(|| {
+                    format!("type definition {} is without an image", ty_def_desc.name)
+                })?;
+                let image_idx = image_refs[image];
                 if image_idx == mod_image_idx {
                     if let Some(&ty_def_idx) = type_def_map.get(&lookup_key) {
                         type_def_refs[i] = Some(ty_def_idx);
@@ -1001,8 +1004,8 @@ impl<'md> ModLoader<'md> {
                 let name = self.add_str(&property.name);
                 self.metadata.properties.push(Il2CppPropertyDefinition {
                     nameIndex: name as i32,
-                    get: method_refs[property.get] as i32,
-                    set: method_refs[property.set] as i32,
+                    get: property.get.map_or(-1, |idx| method_refs[idx] as i32),
+                    set: property.set.map_or(-1, |idx| method_refs[idx] as i32),
                     attrs: property.attrs,
                     token: property.token,
                 })
