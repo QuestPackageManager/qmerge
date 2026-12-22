@@ -3,6 +3,7 @@ name = "qmerge-macros"
 description = "merge_type!: declare il2cpp types in Rust. Use it through qmerge-rs"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 

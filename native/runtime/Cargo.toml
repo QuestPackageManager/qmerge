@@ -3,6 +3,7 @@ name = "qmerge-runtime"
 description = "Adds the types of mods to il2cpp's metadata before il2cpp reads it"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 

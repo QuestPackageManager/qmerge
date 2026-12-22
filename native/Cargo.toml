@@ -1,6 +1,6 @@
 # The Rust side of qmerge: custom types for il2cpp metadata v39.
 # A workspace of its own, so that the C# pipeline in the parent directory
-# (in maintenance, Unity 2019.4) keeps its lockfile.
+# (in maintenance, Unity 2019.4) keeps its lockfile and toolchain.
 [workspace]
 resolver = "3"
 members = ["api", "examples/test_mod", "gen", "macros", "metadata", "runtime"]

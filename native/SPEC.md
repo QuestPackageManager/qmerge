@@ -43,7 +43,7 @@ The manifest exists because the types have to be created long before most mods a
 | [`../data`](../data) | `merge_data` | the manifest format, as serde structs. The C# pipeline shares it |
 | `examples/test_mod` | `test_mod` | an example, and the subject of the tests |
 
-`native/` is a Cargo workspace with its own lockfile and a pinned nightly toolchain.
+`native/` is a Cargo workspace with its own lockfile and a pinned nightly toolchain, which `libil2cpp` needs.
 
 ## 2. `merge_type!`
 
