@@ -1,0 +1,15 @@
+[package]
+name = "merge_csharp_build"
+description = "Compiles a C# mod with il2cpp, and writes its manifest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+color-eyre.workspace = true
+il2cpp_metadata_raw = { git = "https://github.com/StackDoubleFlow/brocolib.git", rev = "00d4a6b88554a6945865155c3d9dae1dc652ba33" }
+merge_data.workspace = true
+merge_project.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

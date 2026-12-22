@@ -1,0 +1,15 @@
+[package]
+name = "merge_hook"
+description = "Prefix and postfix hooks on C# methods, with injected parameters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bad64.workspace = true
+il2cpp_types.workspace = true
+inline_hook.workspace = true
+libc = "0.2"
+merge_il2cpp.workspace = true
+tracing.workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "merge_xref"
+description = "Finds functions and variables of libil2cpp that are not exported"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["macros", "metadata-roots"]
+# `proxy_codegen_api`: exports a function that calls one found by xref
+macros = ["dep:merge_xref_macros"]
+# Traces that start at a C# method, which only the metadata has the address of
+metadata-roots = ["dep:il2cpp_types", "dep:merge_metadata_v24"]
+
+[dependencies]
+anyhow.workspace = true
+bad64.workspace = true
+dlopen.workspace = true
+il2cpp_types = { workspace = true, optional = true }
+merge_metadata_v24 = { workspace = true, optional = true }
+merge_xref_macros = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

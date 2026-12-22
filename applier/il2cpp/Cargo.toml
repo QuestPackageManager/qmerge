@@ -1,0 +1,11 @@
+[package]
+name = "merge_il2cpp"
+description = "Classes and methods of the running game, through il2cpp's own functions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+il2cpp_types.workspace = true
+merge_xref.workspace = true

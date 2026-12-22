@@ -33,15 +33,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
-name = "applier_proc_macro"
-version = "0.1.0"
-dependencies = [
- "proc-macro2 1.0.107",
- "quote 1.0.47",
- "syn 1.0.109",
-]
-
-[[package]]
 name = "atty"
 version = "0.2.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -776,22 +767,40 @@ name = "merge_applier"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "applier_proc_macro",
- "bad64",
  "cfg-if",
- "dlopen",
- "il2cpp_types",
- "inline_hook",
- "libc",
- "merge_data",
- "ndk-sys 0.3.0",
+ "merge_csharp",
+ "merge_loader",
+ "merge_xref",
  "paranoid-android",
- "serde",
- "serde_json",
- "topological-sort",
  "tracing",
  "tracing-error",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "merge_csharp"
+version = "0.1.0"
+dependencies = [
+ "il2cpp_types",
+ "merge_hook",
+ "merge_il2cpp",
+ "merge_loader",
+ "merge_xref",
+ "ndk-sys 0.3.0",
+ "tracing",
+]
+
+[[package]]
+name = "merge_csharp_build"
+version = "0.1.0"
+dependencies = [
+ "color-eyre",
+ "il2cpp_metadata_raw",
+ "merge_data",
+ "merge_project",
+ "serde",
+ "serde_json",
+ "tracing",
 ]
 
 [[package]]
@@ -800,6 +809,86 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "merge_hook"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bad64",
+ "il2cpp_types",
+ "inline_hook",
+ "libc",
+ "merge_il2cpp",
+ "tracing",
+]
+
+[[package]]
+name = "merge_il2cpp"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "il2cpp_types",
+ "merge_xref",
+]
+
+[[package]]
+name = "merge_loader"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "dlopen",
+ "il2cpp_types",
+ "inline_hook",
+ "merge_data",
+ "merge_metadata_v24",
+ "merge_xref",
+ "topological-sort",
+ "tracing",
+]
+
+[[package]]
+name = "merge_metadata_v24"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "il2cpp_types",
+]
+
+[[package]]
+name = "merge_project"
+version = "0.1.0"
+dependencies = [
+ "color-eyre",
+ "dirs",
+ "serde",
+ "toml",
+ "toml_edit 0.14.4",
+]
+
+[[package]]
+name = "merge_xref"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bad64",
+ "dlopen",
+ "il2cpp_types",
+ "merge_metadata_v24",
+ "merge_xref_macros",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
+name = "merge_xref_macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2 1.0.107",
+ "quote 1.0.47",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -1006,14 +1095,10 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "color-eyre",
- "dirs",
- "il2cpp_metadata_raw",
- "merge_data",
+ "merge_csharp_build",
+ "merge_project",
  "serde",
  "serde_json",
- "toml",
- "toml_edit 0.14.4",
- "tracing",
  "tracing-subscriber",
  "zip",
 ]
