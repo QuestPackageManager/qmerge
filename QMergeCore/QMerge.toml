@@ -8,5 +8,6 @@ version = "0.1.0"
 description = "QMerge modding framework core loader and library"
 core_files = ["../test_analysis/xref_gen.json"]
 native_mods = ["../target/aarch64-linux-android/release/libmerge_applier.so"]
+native_dependencies = { paper2_scotland2 = "^4.8.1" }
 
 [dependencies]

@@ -1,0 +1,16 @@
+{
+  "configVersion": "2.0.0",
+  "id": "merge_log",
+  "version": "0.1.0",
+  "sharedDirectory": "shared",
+  "dependenciesDirectory": "extern",
+  "workspace": {
+    "cmake": false
+  },
+  "dependencies": {
+    "paper2_scotland2": {
+      "versionRange": "^4.8.1",
+      "qmod": "required"
+    }
+  }
+}

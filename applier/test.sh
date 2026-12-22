@@ -4,7 +4,7 @@
 cargo ndk -t arm64-v8a build --release
 # nm -gD ../target/aarch64-linux-android/release/libmerge_applier.so
 
-adb push ../target/aarch64-linux-android/release/libmerge_applier.so /sdcard/Android/data/com.beatgames.beatsaber/files/mods/libmerge_applier.so
+adb push ../target/aarch64-linux-android/release/libmerge_applier.so /sdcard/ModData/com.beatgames.beatsaber/Modloader/early_mods/libmerge_applier.so
 adb shell am start -S com.beatgames.beatsaber/com.unity3d.player.UnityPlayerActivity
 
 adb logcat -c && adb logcat > test.log
